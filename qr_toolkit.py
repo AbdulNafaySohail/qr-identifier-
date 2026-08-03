@@ -69,7 +69,7 @@ def analyze_qr_risk(image_path: str):
         'chase.com', 'wellsfargo.com', 'bankofamerica.com', 'github.com', 'yahoo.com'
     ]
     for brand in major_brands:
-        if domain != brand:
+        if domain != brand and brand not in domain:
             # Using difflib to conceptualize Levenshtein distance
             similarity = difflib.SequenceMatcher(None, domain, brand).ratio()
             if 0.65 < similarity < 1.0:
