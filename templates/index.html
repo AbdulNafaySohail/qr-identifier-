@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cybersecurity Toolkit</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Modern Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-animation"></div>
+    
+    <div class="container">
+        <header>
+            <h1>Cybersecurity Toolkit</h1>
+            <p>Advanced Analysis & Cryptography Dashboard</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="quishing">QR Phishing Analyzer</button>
+            <button class="tab-btn" data-tab="ecdsa">ECDSA Simulator</button>
+        </nav>
+
+        <!-- QR Phishing Analyzer Section -->
+        <main id="quishing" class="tab-content active">
+            <div class="card">
+                <h2>QR Code Generation</h2>
+                <div class="input-group">
+                    <input type="text" id="qr-url-input" value="https://example.com/security-training" placeholder="Enter URL...">
+                    <button id="generate-qr-btn" class="btn primary-btn">Generate Safe QR</button>
+                </div>
+                <div id="qr-result-container" class="hidden result-box">
+                    <img id="generated-qr-image" src="" alt="Generated QR Code">
+                    <p id="qr-generate-msg"></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>QR Code Risk Analyzer</h2>
+                <div class="upload-zone" id="upload-zone">
+                    <p>Drag & Drop a QR code image here or <span class="highlight">Browse</span></p>
+                    <input type="file" id="qr-file-input" accept="image/*" hidden>
+                </div>
+                
+                <div id="analyze-result" class="hidden result-box">
+                    <h3>Analysis Report</h3>
+                    <div class="report-grid">
+                        <div class="report-item">
+                            <span class="label">Analyzed URL</span>
+                            <span class="value" id="res-url"></span>
+                        </div>
+                        <div class="report-item">
+                            <span class="label">Risk Level</span>
+                            <span class="value badge" id="res-level"></span>
+                        </div>
+                        <div class="report-item">
+                            <span class="label">Risk Score</span>
+                            <span class="value" id="res-score"></span>
+                        </div>
+                    </div>
+                    <div class="flags-section">
+                        <h4>Suspicious Flags:</h4>
+                        <ul id="res-flags"></ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- ECDSA Simulator Section -->
+        <main id="ecdsa" class="tab-content hidden">
+            <div class="card">
+                <h2>ECDSA Math Demonstration</h2>
+                <p class="subtitle">secp256k1 Curve - Raw Python Implementation</p>
+                
+                <div class="step">
+                    <div class="step-header">
+                        <span class="step-num">1</span>
+                        <h3>Keypair Generation (Alice)</h3>
+                    </div>
+                    <button id="generate-keys-btn" class="btn secondary-btn">Generate Private & Public Key</button>
+                    <div id="keys-output" class="console-output hidden"></div>
+                </div>
+
+                <div class="step">
+                    <div class="step-header">
+                        <span class="step-num">2</span>
+                        <h3>Sign Message</h3>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="message-input" value="Hello Ahsan, let's meet at 21:00." placeholder="Message to sign...">
+                        <button id="sign-btn" class="btn secondary-btn" disabled>Sign Message</button>
+                    </div>
+                    <div id="sign-output" class="console-output hidden"></div>
+                </div>
+
+                <div class="step">
+                    <div class="step-header">
+                        <span class="step-num">3</span>
+                        <h3>Verify Signature (Ahsan)</h3>
+                    </div>
+                    <button id="verify-btn" class="btn primary-btn" disabled>Verify Signature Mathematically</button>
+                    <div id="verify-output" class="console-output hidden"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
